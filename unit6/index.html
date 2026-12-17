@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<!-- Unit 6 单词表与听写 · 单文件版（由 build-standalone.js 从 index.html + styles.css + data.js + app.js 生成，请勿手改） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 6 单词表与听写 · 仁爱版九年级上册</title>
+  <meta name="description" content="仁爱版九年级上册 Unit 6 单词表（自拟中文释义）与纯英文听写练习">
+  <style>
+/* ============================================================
+   Unit 6 单词表与听写 — 视觉基调
+   一本摊开在课桌上的“横线听写本”：护眼纸色、蓝黑墨水、红笔批改、荧光笔标记。
+   ============================================================ */
+
+:root {
+  --desk: #E3E7DD;
+  --paper: #F7F8F2;
+  --paper-deep: #EEF1E7;
+  --ink: #16283F;
+  --ink-2: #46586D;
+  --ink-3: #5F6F80;
+  --line: #D6DDD1;
+  --line-strong: #AEBBB0;
+  --red: #C93C29;
+  --red-soft: #F4DDD6;
+  --marker: #F4C63F;
+
+  --font-en: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-cn: "Kaiti SC", "STKaiti", "KaiTi", "KaiTi_GB2312", "FangSong", "Songti SC", serif;
+  --font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ipa: "Lucida Grande", "Lucida Sans Unicode", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0 16px;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- 纸页 ---------- */
+
+.sheet {
+  position: relative;
+  max-width: 1080px;
+  margin: 28px auto 56px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: 0 34px 60px -38px rgba(22, 40, 63, 0.4);
+}
+
+/* ---------- 页眉 ---------- */
+
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 44px 0;
+  border-bottom: 1px solid var(--ink);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-bottom: 15px;
+}
+
+.brand-line {
+  font: 500 12px/1.4 var(--font-ui);
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.brand-title {
+  font: 600 30px/1 var(--font-en);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font: 400 17px/1.2 var(--font-cn);
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+}
+
+.tabs {
+  display: flex;
+  align-self: flex-end;
+}
+
+.tab {
+  appearance: none;
+  position: relative;
+  margin-left: -1px;
+  margin-bottom: -1px;
+  padding: 11px 26px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 5px 5px 0 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 15px/1 var(--font-ui);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab:first-child {
+  margin-left: 0;
+}
+
+.tab:hover {
+  color: var(--ink);
+  background: var(--paper-deep);
+}
+
+.tab.is-active {
+  z-index: 1;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.view {
+  outline: none;
+}
+
+/* ---------- 主按钮与文字按钮 ---------- */
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  font: 600 15px/1 var(--font-ui);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 3px 0 #0B1728;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #0B1728;
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0B1728;
+}
+
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 3px 0 #0B1728;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+
+.btn-ghost:hover {
+  background: var(--paper-deep);
+}
+
+.btn-ghost:active {
+  transform: translateY(1px);
+}
+
+.text-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--ink-3);
+  padding: 2px 0;
+  font: 500 14px/1.4 var(--font-ui);
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.text-btn:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ============================================================
+   词表
+   ============================================================ */
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 52px 44px 30px;
+}
+
+.hero-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.hero-kicker {
+  margin: 0 0 14px;
+  font: 500 13px/1.5 var(--font-ui);
+  letter-spacing: 0.07em;
+  color: var(--ink-2);
+}
+
+.hero-title {
+  margin: 0;
+  font: 600 clamp(44px, 7vw, 68px) / 1.04 var(--font-en);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.hero-num {
+  padding: 0 0.08em;
+  margin-left: -0.08em;
+  background: linear-gradient(transparent 62%, var(--marker) 62%, var(--marker) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hero-cn {
+  margin-left: 0.16em;
+  font: 400 0.78em/1 var(--font-cn);
+  letter-spacing: 0.05em;
+}
+
+.hero-desc {
+  max-width: 46ch;
+  margin: 18px 0 0;
+  font: 400 16px/1.9 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 14px;
+  margin: 26px 0 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 24px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.stat:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.stat b {
+  font: 600 27px/1.1 var(--font-en);
+  color: var(--ink);
+}
+
+.stat span {
+  font: 400 12px/1.4 var(--font-ui);
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.hero-hint {
+  font: 400 13px/1.5 var(--font-ui);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.hero-side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.stamp {
+  margin: 12px 24px 0 0;
+  padding: 10px 18px 9px;
+  border: 2px solid var(--red);
+  border-radius: 6px;
+  color: var(--red);
+  font-family: var(--font-cn);
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(6deg);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(210, 67, 47, 0.55);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+.stamp strong {
+  display: block;
+  padding-left: 0.12em;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.12em;
+}
+
+.stamp small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.topics {
+  padding: 0 44px;
+}
+
+.topic {
+  padding-top: 8px;
+}
+
+.topic-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 20px 0 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.topic-num {
+  font: italic 600 17px/1 var(--font-en);
+  letter-spacing: 0.02em;
+  color: var(--red);
+}
+
+.topic-name {
+  margin: 0;
+  font: 600 24px/1.15 var(--font-en);
+  color: var(--ink);
+}
+
+.topic-cn {
+  font: 400 15px/1.3 var(--font-cn);
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+}
+
+.topic-cta {
+  appearance: none;
+  margin-left: auto;
+  padding: 7px 13px;
+  border: 1px solid var(--ink-2);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 12.5px/1 var(--font-ui);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.topic-cta:hover {
+  background: var(--marker);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.word-grid,
+.phrase-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+}
+
+.word {
+  min-width: 0;
+  padding: 14px 0 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.word-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 9px;
+}
+
+.word-en {
+  font: 600 22px/1.25 var(--font-en);
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+
+.word-star {
+  display: inline-block;
+  transform: translateY(-6px);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--red);
+}
+
+.word-ipa {
+  font: 400 12.5px/1.4 var(--font-ipa);
+  letter-spacing: 0.01em;
+  color: var(--ink-3);
+}
+
+.word-pos {
+  font: italic 400 13px/1.4 var(--font-en);
+  color: var(--ink-2);
+}
+
+.word-cn {
+  width: fit-content;
+  margin: 3px 0 0 -2px;
+  padding: 0 2px;
+  font: 400 21px/1.45 var(--font-cn);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background-image: linear-gradient(transparent 60%, rgba(244, 198, 63, 0.62) 60%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.22s ease;
+}
+
+.word:hover .word-cn {
+  background-size: 100% 100%;
+}
+
+.word-note {
+  margin-top: 1px;
+  font: 400 12.5px/1.55 var(--font-ui);
+  color: var(--ink-3);
+}
+
+.topic-phrases {
+  margin-top: 40px;
+}
+
+.phrase {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 11px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.phrase-en {
+  font: 600 18px/1.35 var(--font-en);
+  color: var(--ink);
+}
+
+.phrase-cn {
+  font: 400 19px/1.4 var(--font-cn);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+/* ---------- 页脚 ---------- */
+
+.colophon {
+  padding: 20px 44px 30px;
+  border-top: 1px solid var(--line);
+  font: 400 12.5px/1.9 var(--font-ui);
+  color: var(--ink-3);
+}
+
+.colophon p {
+  margin: 0;
+}
+
+body[data-view="dictate"] .colophon {
+  display: none;
+}
+
+/* ============================================================
+   听写（此区域只出现英文）
+   ============================================================ */
+
+.dictate {
+  max-width: 860px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 46px 44px 60px;
+}
+
+.d-kicker {
+  margin: 0 0 12px;
+  font: 500 13px/1.5 var(--font-ui);
+  letter-spacing: 0.09em;
+  color: var(--ink-2);
+}
+
+.d-title {
+  margin: 0;
+  font: 600 clamp(40px, 6vw, 58px) / 1.05 var(--font-en);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.d-desc {
+  max-width: 58ch;
+  margin: 16px 0 0;
+  font: 400 16px/1.75 var(--font-ui);
+  color: var(--ink-2);
+}
+
+/* ---------- 选范围 ---------- */
+
+.parts {
+  margin-top: 36px;
+}
+
+.parts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.parts-head h2 {
+  margin: 0;
+  font: 600 21px/1.2 var(--font-en);
+  color: var(--ink);
+}
+
+.parts-actions {
+  display: flex;
+  gap: 18px;
+}
+
+.toc {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.toc-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 6px 13px 4px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.toc-row:hover {
+  background: var(--paper-deep);
+}
+
+.toc-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.toc-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 3px;
+  background: var(--paper);
+  transition: border-color 0.15s;
+}
+
+.toc-box::after {
+  content: "";
+  width: 11px;
+  height: 6px;
+  border-left: 2.5px solid var(--red);
+  border-bottom: 2.5px solid var(--red);
+  transform: rotate(-45deg) translate(1px, -2px) scale(0);
+  transition: transform 0.16s ease;
+}
+
+.toc-input:checked + .toc-box {
+  border-color: var(--red);
+}
+
+.toc-input:checked + .toc-box::after {
+  transform: rotate(-45deg) translate(1px, -2px) scale(1);
+}
+
+.toc-input:focus-visible + .toc-box {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.toc-name {
+  font: 600 19px/1.3 var(--font-en);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.toc-star {
+  margin-left: 4px;
+  font-size: 13px;
+  color: var(--red);
+}
+
+.toc-tag {
+  margin-left: 2px;
+  padding: 3px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font: 500 11px/1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.toc-leader {
+  flex: 1 1 24px;
+  min-width: 16px;
+  border-bottom: 2px dotted var(--line-strong);
+  transform: translateY(-4px);
+}
+
+.toc-count {
+  font: 600 17px/1 var(--font-en);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.toc-count small {
+  margin-left: 4px;
+  font: 400 12.5px/1 var(--font-ui);
+  color: var(--ink-3);
+}
+
+/* ---------- 选项 ---------- */
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px 48px;
+  margin-top: 30px;
+}
+
+.opt-label {
+  display: block;
+  margin-bottom: 9px;
+  font: 500 12px/1 var(--font-ui);
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 9px 17px;
+  font: 500 14px/1 var(--font-ui);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.seg button + button {
+  border-left: 1px solid var(--ink);
+}
+
+.seg button:hover {
+  background: var(--paper-deep);
+}
+
+.seg button.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.seg button:focus-visible {
+  outline-offset: -3px;
+}
+
+.d-start {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.d-count {
+  font: 400 17px/1.4 var(--font-cn);
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.d-start .btn {
+  margin-left: auto;
+  padding: 15px 34px;
+  font-size: 16px;
+}
+
+.audio-warning {
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--red);
+  background: var(--red-soft);
+  font: 400 14px/1.6 var(--font-ui);
+  color: var(--ink);
+}
+
+/* ---------- 答题 ---------- */
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  min-height: 64vh;
+  padding: 26px 44px 56px;
+}
+
+.quiz-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.quiz-progress {
+  font: 600 17px/1 var(--font-en);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.quiz-progress span {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.quiz-score {
+  display: flex;
+  gap: 14px;
+  font: 600 17px/1 var(--font-en);
+  color: var(--red);
+}
+
+.quiz-track {
+  position: relative;
+  height: 2px;
+  margin-top: 12px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.quiz-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+  transition: width 0.35s ease;
+}
+
+.quiz-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 52px;
+  text-align: center;
+}
+
+.speaker {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(22, 40, 63, 0.2);
+  transition: transform 0.12s, background-color 0.2s, box-shadow 0.12s;
+}
+
+.speaker svg {
+  width: 44px;
+  height: 44px;
+}
+
+.speaker:hover,
+.speaker.is-speaking {
+  background: var(--marker);
+}
+
+.speaker:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(22, 40, 63, 0.2);
+}
+
+.quiz-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.quiz-prompt {
+  margin: 28px 0 0;
+  font: italic 400 17px/1.5 var(--font-en);
+  color: var(--ink-2);
+}
+
+.quiz-card .audio-warning {
+  max-width: 460px;
+  margin: 18px auto 0;
+  text-align: left;
+}
+
+.answer-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 14px;
+}
+
+.answer-line {
+  position: relative;
+  width: 100%;
+  padding: 0 8px 2px 56px;
+  border-bottom: 2px solid var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.answer-line::before {
+  content: "";
+  position: absolute;
+  left: 38px;
+  top: -10px;
+  bottom: -4px;
+  width: 1.5px;
+  background: rgba(210, 67, 47, 0.5);
+}
+
+.answer-line:focus-within {
+  border-bottom-color: var(--red);
+  box-shadow: 0 1px 0 var(--red);
+}
+
+.answer-input {
+  width: 100%;
+  padding: 6px 0 4px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: 400 34px/1.35 var(--font-en);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  caret-color: var(--red);
+}
+
+.answer-input::placeholder {
+  font: italic 400 22px/1.35 var(--font-en);
+  letter-spacing: 0;
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.answer-input.is-wrong {
+  color: var(--ink-2);
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 172px;
+  padding: 18px 0 14px;
+}
+
+.feedback-idle {
+  padding-top: 8px;
+  font: 400 13.5px/1.6 var(--font-ui);
+  color: var(--ink-3);
+}
+
+.mark {
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.mark path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mark.draw path {
+  stroke-dasharray: 130;
+  animation: pen-stroke 0.42s ease-out both;
+}
+
+@keyframes pen-stroke {
+  from {
+    stroke-dashoffset: 130;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.verdict-title {
+  margin-top: 2px;
+  font: 600 23px/1.3 var(--font-en);
+  color: var(--ink);
+}
+
+.verdict-word {
+  font: 600 30px/1.3 var(--font-en);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.verdict-ipa {
+  margin-top: 2px;
+  font: 400 13px/1.5 var(--font-ipa);
+  color: var(--ink-3);
+}
+
+.verdict-sub {
+  margin-top: 3px;
+  font: 400 14px/1.6 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.verdict-sub b {
+  font: 600 15px/1.4 var(--font-en);
+  color: var(--ink);
+}
+
+.answer-form .btn {
+  min-width: 176px;
+  margin-top: 10px;
+}
+
+/* ---------- 结算 ---------- */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 26px;
+  text-align: center;
+}
+
+.summary .d-kicker {
+  margin-bottom: 10px;
+}
+
+.summary-title {
+  margin: 0;
+  font: 600 clamp(36px, 5vw, 50px) / 1.08 var(--font-en);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.score-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  margin: 28px 0 4px;
+  padding: 22px 44px 20px;
+}
+
+.score-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.score-ring path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.score-num {
+  position: relative;
+  font: 600 66px/1 var(--font-en);
+  color: var(--ink);
+}
+
+.score-den {
+  position: relative;
+  margin-left: 8px;
+  font: 400 24px/1 var(--font-en);
+  color: var(--ink-2);
+}
+
+.score-note {
+  margin: 6px 0 0;
+  font: 400 16px/1.6 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.review {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 34px;
+  text-align: left;
+}
+
+.review h2 {
+  margin: 0 0 6px;
+  font: 600 20px/1.3 var(--font-en);
+  color: var(--ink);
+}
+
+.review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.review-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-word {
+  font: 600 21px/1.3 var(--font-en);
+  color: var(--ink);
+}
+
+.review-meta {
+  font: 400 13px/1.5 var(--font-ui);
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.review-meta s {
+  font-family: var(--font-en);
+  font-size: 15px;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1.5px;
+  color: var(--ink-2);
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+
+@media (max-width: 840px) {
+  body {
+    padding: 0;
+  }
+
+  .sheet {
+    margin: 0;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .masthead {
+    padding: 16px 24px 0;
+  }
+
+  .brand {
+    padding-bottom: 12px;
+  }
+
+  .hero {
+    flex-direction: column;
+    gap: 18px;
+    padding: 36px 24px 24px;
+  }
+
+  .hero-side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .stamp {
+    margin: 0;
+  }
+
+  .topics {
+    padding: 0 24px;
+  }
+
+  .word-grid,
+  .phrase-grid {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .dictate,
+  .quiz {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .colophon {
+    padding: 18px 24px 26px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-line {
+    display: none;
+  }
+
+  .brand-title {
+    font-size: 26px;
+  }
+
+  .tab {
+    padding: 10px 18px;
+  }
+
+  .stamp {
+    display: none;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    padding: 0 16px;
+  }
+
+  .stat b {
+    font-size: 23px;
+  }
+
+  .toc-name {
+    font-size: 16.5px;
+    white-space: normal;
+  }
+
+  .toc-tag {
+    display: none;
+  }
+
+  .speaker {
+    width: 98px;
+    height: 98px;
+  }
+
+  .quiz-card {
+    padding-top: 42px;
+  }
+
+  .answer-line {
+    padding-left: 44px;
+  }
+
+  .answer-line::before {
+    left: 28px;
+  }
+
+  .answer-input {
+    font-size: 28px;
+  }
+
+  .d-start .btn {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ============================================================
+   可访问性与打印
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: #fff;
+  }
+
+  .sheet {
+    margin: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .tabs,
+  .topic-cta,
+  .hero-actions,
+  .colophon {
+    display: none !important;
+  }
+
+  .word-cn {
+    background: none !important;
+  }
+}
+
+/* ============================================================
+   打开方式提示条（脚本未运行 / 处于文件预览时显示）
+   ============================================================ */
+
+.open-hint {
+  margin: 0;
+  padding: 12px 16px;
+  background: #FDF3D7;
+  border-bottom: 1px solid #E8C766;
+  color: #4A3A0A;
+  font: 400 14px/1.6 var(--font-ui);
+  text-align: center;
+}
+  </style>
+  <noscript>
+    <style>
+      .tabs, .topic-cta, .hero-actions { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body data-view="list">
+  <noscript>
+    <p class="open-hint">当前是预览模式，没有运行页面脚本，所以只显示词表、听写用不了。请用手机浏览器打开本文件：微信里点右上角 “…” → “用其他应用打开” → 选择浏览器（Chrome、系统浏览器或 Safari）。</p>
+  </noscript>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-line" id="brandLine">仁爱版 · 九年级上册</span>
+        <span class="brand-title">Unit 6</span>
+        <span class="brand-sub" id="brandSub">单词表与听写</span>
+      </div>
+      <nav class="tabs" aria-label="页面切换">
+        <button type="button" class="tab is-active" data-tab="list" id="tabList" aria-current="page">词表</button>
+        <button type="button" class="tab" data-tab="dictate" id="tabDictate">听写</button>
+      </nav>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"><section class="hero"><div class="hero-main"><p class="hero-kicker">2026 新修订 · 科学普及出版社（仁爱版）九年级上册</p><h1 class="hero-title"><span class="hero-num">Unit 6</span><span class="hero-cn">单词表</span></h1><p class="hero-desc">按教材的四个板块整理，共 53 个单词。每个词只给一个最贴合本单元语境的释义。</p><div class="hero-stats"><div class="stat"><b>53</b><span>单词</span></div><div class="stat"><b>4</b><span>板块</span></div><div class="stat"><b>18</b><span>教材重点词</span></div><div class="stat"><b>31</b><span>常用短语</span></div></div><div class="hero-actions"><button type="button" class="btn btn-primary" data-action="go-dictate">开始听写</button><span class="hero-hint">只听英文 · 自己选范围</span></div></div><div class="hero-side" aria-hidden="true"><div class="stamp"><strong>听写本</strong><small>UNIT 6 · 2026</small></div></div></section><div class="topics"><section class="topic" aria-labelledby="topic-preparing"><header class="topic-head"><span class="topic-num" aria-hidden="true">01</span><h2 class="topic-name" id="topic-preparing">Preparing for the Topic</h2><span class="topic-cn">导入准备 · 13 词</span><button type="button" class="topic-cta" data-dictate="preparing">听写本节</button></header><ol class="word-grid"><li class="word"><div class="word-top"><span class="word-en">missile</span><span class="word-ipa">/ˈmɪsaɪl/; /ˈmɪsl/</span><span class="word-pos">n.</span></div><div class="word-cn">导弹</div></li><li class="word"><div class="word-top"><span class="word-en">iron</span><span class="word-ipa">/ˈaɪən/; /ˈaɪərn/</span><span class="word-pos">n.</span></div><div class="word-cn">铁</div><div class="word-note">作形容词时指“钢铁般的”；本单元 Iron Man 铁人</div></li><li class="word"><div class="word-top"><span class="word-en">hybrid</span><span class="word-ipa">/ˈhaɪbrɪd/</span><span class="word-pos">adj.</span></div><div class="word-cn">杂交的</div><div class="word-note">本单元：hybrid rice 杂交水稻</div></li><li class="word"><div class="word-top"><span class="word-en">winner</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈwɪnə(r)/</span><span class="word-pos">n.</span></div><div class="word-cn">获胜者</div></li><li class="word"><div class="word-top"><span class="word-en">physics</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈfɪzɪks/</span><span class="word-pos">n.</span></div><div class="word-cn">物理学</div></li><li class="word"><div class="word-top"><span class="word-en">glorious</span><span class="word-ipa">/ˈɡlɔːriəs/</span><span class="word-pos">adj.</span></div><div class="word-cn">光荣的</div></li><li class="word"><div class="word-top"><span class="word-en">leadership</span><span class="word-ipa">/ˈliːdəʃɪp/; /ˈliːdərʃɪp/</span><span class="word-pos">n.</span></div><div class="word-cn">领导才能</div></li><li class="word"><div class="word-top"><span class="word-en">forever</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/fərˈevə(r)/</span><span class="word-pos">adv.</span></div><div class="word-cn">永远</div></li><li class="word"><div class="word-top"><span class="word-en">admire</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ədˈmaɪə(r)/</span><span class="word-pos">v.</span></div><div class="word-cn">钦佩</div></li><li class="word"><div class="word-top"><span class="word-en">institute</span><span class="word-ipa">/ˈɪnstɪtjuːt/; /ˈɪnstɪtuːt/</span><span class="word-pos">n.</span></div><div class="word-cn">研究所</div></li><li class="word"><div class="word-top"><span class="word-en">observe</span><span class="word-ipa">/əbˈzɜːv/; /əbˈzɜːrv/</span><span class="word-pos">v.</span></div><div class="word-cn">观察</div></li><li class="word"><div class="word-top"><span class="word-en">signal</span><span class="word-ipa">/ˈsɪɡnəl/</span><span class="word-pos">n.</span></div><div class="word-cn">信号</div></li><li class="word"><div class="word-top"><span class="word-en">X-ray</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈeks reɪ/</span><span class="word-pos">n.</span></div><div class="word-cn">X射线</div></li></ol></section><section class="topic" aria-labelledby="topic-exploring"><header class="topic-head"><span class="topic-num" aria-hidden="true">02</span><h2 class="topic-name" id="topic-exploring">Exploring the Topic</h2><span class="topic-cn">探究学习 · 14 词</span><button type="button" class="topic-cta" data-dictate="exploring">听写本节</button></header><ol class="word-grid"><li class="word"><div class="word-top"><span class="word-en">failure</span><span class="word-ipa">/ˈfeɪljə(r)/</span><span class="word-pos">n.</span></div><div class="word-cn">失败</div></li><li class="word"><div class="word-top"><span class="word-en">army</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈɑːmi/; /ˈɑːrmi/</span><span class="word-pos">n.</span></div><div class="word-cn">军队</div></li><li class="word"><div class="word-top"><span class="word-en">general</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈdʒenrəl/</span><span class="word-pos">n.</span></div><div class="word-cn">将军</div></li><li class="word"><div class="word-top"><span class="word-en">knowledgeable</span><span class="word-ipa">/ˈnɒlɪdʒəbl/; /ˈnɑːlɪdʒəbl/</span><span class="word-pos">adj.</span></div><div class="word-cn">知识渊博的</div></li><li class="word"><div class="word-top"><span class="word-en">agricultural</span><span class="word-ipa">/ˌæɡrɪˈkʌltʃərəl/</span><span class="word-pos">adj.</span></div><div class="word-cn">农业的</div></li><li class="word"><div class="word-top"><span class="word-en">interestingly</span><span class="word-ipa">/ˈɪntrəstɪŋli/; /ˈɪntrəstɪŋli/</span><span class="word-pos">adv.</span></div><div class="word-cn">有趣的是</div></li><li class="word"><div class="word-top"><span class="word-en">greatness</span><span class="word-ipa">/ˈɡreɪtnəs/</span><span class="word-pos">n.</span></div><div class="word-cn">伟大</div></li><li class="word"><div class="word-top"><span class="word-en">deer</span><span class="word-ipa">/dɪə(r)/; /dɪr/</span><span class="word-pos">n.</span></div><div class="word-cn">鹿</div></li><li class="word"><div class="word-top"><span class="word-en">unluckily</span><span class="word-ipa">/ʌnˈlʌkɪli/</span><span class="word-pos">adv.</span></div><div class="word-cn">不幸的是</div></li><li class="word"><div class="word-top"><span class="word-en">refer</span><span class="word-ipa">/rɪˈfɜː(r)/</span><span class="word-pos">v.</span></div><div class="word-cn">查阅</div><div class="word-note">本单元：referred to ... books 查阅……典籍</div></li><li class="word"><div class="word-top"><span class="word-en">researcher</span><span class="word-ipa">/rɪˈsɜːtʃə(r)/; /ˈriːsɜːrtʃər/</span><span class="word-pos">n.</span></div><div class="word-cn">研究人员</div></li><li class="word"><div class="word-top"><span class="word-en">developer</span><span class="word-ipa">/dɪˈveləpə(r)/</span><span class="word-pos">n.</span></div><div class="word-cn">研制者</div></li><li class="word"><div class="word-top"><span class="word-en">devoted</span><span class="word-ipa">/dɪˈvəʊtɪd/</span><span class="word-pos">adj.</span></div><div class="word-cn">全心全意的</div></li><li class="word"><div class="word-top"><span class="word-en">behave</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/bɪˈheɪv/</span><span class="word-pos">v.</span></div><div class="word-cn">举止</div><div class="word-note">本单元：how to behave well 如何举止得体</div></li></ol></section><section class="topic" aria-labelledby="topic-developing"><header class="topic-head"><span class="topic-num" aria-hidden="true">03</span><h2 class="topic-name" id="topic-developing">Developing the Topic</h2><span class="topic-cn">拓展运用 · 7 词</span><button type="button" class="topic-cta" data-dictate="developing">听写本节</button></header><ol class="word-grid"><li class="word"><div class="word-top"><span class="word-en">cleaner</span><span class="word-ipa">/ˈkliːnə(r)/</span><span class="word-pos">n.</span></div><div class="word-cn">清洁工</div></li><li class="word"><div class="word-top"><span class="word-en">poverty</span><span class="word-ipa">/ˈpɒvəti/; /ˈpɑːvərti/</span><span class="word-pos">n.</span></div><div class="word-cn">贫困</div></li><li class="word"><div class="word-top"><span class="word-en">settle</span><span class="word-ipa">/ˈsetl/</span><span class="word-pos">v.</span></div><div class="word-cn">定居</div></li><li class="word"><div class="word-top"><span class="word-en">secretary</span><span class="word-ipa">/ˈsekrətri/; /ˈsekrəteri/</span><span class="word-pos">n.</span></div><div class="word-cn">书记</div><div class="word-note">本单元：village Party secretary 村党支部书记</div></li><li class="word"><div class="word-top"><span class="word-en">doubt</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/daʊt/</span><span class="word-pos">v.</span></div><div class="word-cn">怀疑</div></li><li class="word"><div class="word-top"><span class="word-en">patience</span><span class="word-ipa">/ˈpeɪʃns/</span><span class="word-pos">n.</span></div><div class="word-cn">耐心</div></li><li class="word"><div class="word-top"><span class="word-en">lift</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/lɪft/</span><span class="word-pos">v.</span></div><div class="word-cn">举起</div><div class="word-note">本单元：be lifted out of poverty 摆脱贫困</div></li></ol></section><section class="topic" aria-labelledby="topic-wrapping"><header class="topic-head"><span class="topic-num" aria-hidden="true">04</span><h2 class="topic-name" id="topic-wrapping">Wrapping Up the Topic</h2><span class="topic-cn">总结回顾 · 19 词</span><button type="button" class="topic-cta" data-dictate="wrapping">听写本节</button></header><ol class="word-grid"><li class="word"><div class="word-top"><span class="word-en">sunshine</span><span class="word-ipa">/ˈsʌnʃaɪn/</span><span class="word-pos">n.</span></div><div class="word-cn">阳光</div></li><li class="word"><div class="word-top"><span class="word-en">organise</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈɔːɡənaɪz/; /ˈɔːrɡənaɪz/</span><span class="word-pos">v.</span></div><div class="word-cn">组织</div><div class="word-note">美式拼写：organize</div></li><li class="word"><div class="word-top"><span class="word-en">wounded</span><span class="word-ipa">/ˈwuːndɪd/</span><span class="word-pos">adj.</span></div><div class="word-cn">受伤的</div></li><li class="word"><div class="word-top"><span class="word-en">tricycle</span><span class="word-ipa">/ˈtraɪsɪkl/</span><span class="word-pos">n.</span></div><div class="word-cn">三轮车</div></li><li class="word"><div class="word-top"><span class="word-en">earn</span><span class="word-ipa">/ɜːn/; /ɜːrn/</span><span class="word-pos">v.</span></div><div class="word-cn">挣得</div></li><li class="word"><div class="word-top"><span class="word-en">protector</span><span class="word-ipa">/prəˈtektə(r)/</span><span class="word-pos">n.</span></div><div class="word-cn">保护者</div></li><li class="word"><div class="word-top"><span class="word-en">medallist</span><span class="word-ipa">/ˈmedəlɪst/</span><span class="word-pos">n.</span></div><div class="word-cn">奖牌获得者</div><div class="word-note">美式拼写：medalist</div></li><li class="word"><div class="word-top"><span class="word-en">athlete</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈæθliːt/</span><span class="word-pos">n.</span></div><div class="word-cn">运动员</div></li><li class="word"><div class="word-top"><span class="word-en">gold</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ɡəʊld/</span><span class="word-pos">n.</span></div><div class="word-cn">金</div></li><li class="word"><div class="word-top"><span class="word-en">talent</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈtælənt/</span><span class="word-pos">n.</span></div><div class="word-cn">天赋</div></li><li class="word"><div class="word-top"><span class="word-en">home-made</span><span class="word-ipa">/ˌhəʊmˈmeɪd/; /ˌhoʊmˈmeɪd/</span><span class="word-pos">adj.</span></div><div class="word-cn">自制的</div></li><li class="word"><div class="word-top"><span class="word-en">gun</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ɡʌn/</span><span class="word-pos">n.</span></div><div class="word-cn">枪</div></li><li class="word"><div class="word-top"><span class="word-en">shooter</span><span class="word-ipa">/ˈʃuːtə(r)/</span><span class="word-pos">n.</span></div><div class="word-cn">射手</div></li><li class="word"><div class="word-top"><span class="word-en">career</span><span class="word-ipa">/kəˈrɪə(r)/; /kəˈrɪr/</span><span class="word-pos">n.</span></div><div class="word-cn">职业生涯</div></li><li class="word"><div class="word-top"><span class="word-en">Asian</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈeɪʒn; ˈeɪʃn/</span><span class="word-pos">adj.</span></div><div class="word-cn">亚洲的</div></li><li class="word"><div class="word-top"><span class="word-en">coach</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/kəʊtʃ/</span><span class="word-pos">n.</span></div><div class="word-cn">教练</div></li><li class="word"><div class="word-top"><span class="word-en">excellence</span><span class="word-ipa">/ˈeksələns/</span><span class="word-pos">n.</span></div><div class="word-cn">卓越</div></li><li class="word"><div class="word-top"><span class="word-en">nickname</span><span class="word-ipa">/ˈnɪkneɪm/</span><span class="word-pos">n.</span></div><div class="word-cn">绰号</div></li><li class="word"><div class="word-top"><span class="word-en">victory</span><span class="word-star" title="教材重点词" aria-label="教材重点词">★</span><span class="word-ipa">/ˈvɪktəri/</span><span class="word-pos">n.</span></div><div class="word-cn">胜利</div></li></ol></section><section class="topic topic-phrases" aria-labelledby="topic-expressions"><header class="topic-head"><span class="topic-num" aria-hidden="true">05</span><h2 class="topic-name" id="topic-expressions">Useful Expressions</h2><span class="topic-cn">常用短语 · 31 条</span><button type="button" class="topic-cta" data-dictate="expressions">听写短语</button></header><ul class="phrase-grid"><li class="phrase"><span class="phrase-en">return to</span><span class="phrase-cn">回到</span></li><li class="phrase"><span class="phrase-en">pass away</span><span class="phrase-cn">去世</span></li><li class="phrase"><span class="phrase-en">light year</span><span class="phrase-cn">光年</span></li><li class="phrase"><span class="phrase-en">join the army</span><span class="phrase-cn">参军</span></li><li class="phrase"><span class="phrase-en">at a young age</span><span class="phrase-cn">在年轻时</span></li><li class="phrase"><span class="phrase-en">be honored as</span><span class="phrase-cn">被誉为</span></li><li class="phrase"><span class="phrase-en">be curious about</span><span class="phrase-cn">对……好奇</span></li><li class="phrase"><span class="phrase-en">set high goals</span><span class="phrase-cn">制定高目标</span></li><li class="phrase"><span class="phrase-en">develop a strong interest in ...</span><span class="phrase-cn">对……产生浓厚兴趣</span></li><li class="phrase"><span class="phrase-en">suffer from ...</span><span class="phrase-cn">患有（疾病）</span></li><li class="phrase"><span class="phrase-en">take one&#39;s life</span><span class="phrase-cn">夺走某人的生命</span></li><li class="phrase"><span class="phrase-en">focus on</span><span class="phrase-cn">专注于</span></li><li class="phrase"><span class="phrase-en">save (one&#39;s) lives</span><span class="phrase-cn">挽救生命</span></li><li class="phrase"><span class="phrase-en">even though</span><span class="phrase-cn">即使</span></li><li class="phrase"><span class="phrase-en">keep on doing sth.</span><span class="phrase-cn">坚持做某事</span></li><li class="phrase"><span class="phrase-en">as is known to us all</span><span class="phrase-cn">众所周知</span></li><li class="phrase"><span class="phrase-en">make laws</span><span class="phrase-cn">制定法律</span></li><li class="phrase"><span class="phrase-en">even if</span><span class="phrase-cn">即使</span></li><li class="phrase"><span class="phrase-en">set a good example for</span><span class="phrase-cn">为……树立好榜样</span></li><li class="phrase"><span class="phrase-en">all one&#39;s life</span><span class="phrase-cn">一生</span></li><li class="phrase"><span class="phrase-en">refuse to do sth.</span><span class="phrase-cn">拒绝做某事</span></li><li class="phrase"><span class="phrase-en">in one&#39;s eyes</span><span class="phrase-cn">在某人看来</span></li><li class="phrase"><span class="phrase-en">most of all</span><span class="phrase-cn">最重要的是</span></li><li class="phrase"><span class="phrase-en">day after day</span><span class="phrase-cn">日复一日</span></li><li class="phrase"><span class="phrase-en">settle down</span><span class="phrase-cn">定居</span></li><li class="phrase"><span class="phrase-en">be lifted out of ...</span><span class="phrase-cn">摆脱（贫困等）</span></li><li class="phrase"><span class="phrase-en">a group of ...</span><span class="phrase-cn">一群；一组</span></li><li class="phrase"><span class="phrase-en">follow one&#39;s example</span><span class="phrase-cn">以某人为榜样</span></li><li class="phrase"><span class="phrase-en">risk one&#39;s life</span><span class="phrase-cn">冒着生命危险</span></li><li class="phrase"><span class="phrase-en">put out</span><span class="phrase-cn">扑灭</span></li><li class="phrase"><span class="phrase-en">go beyond</span><span class="phrase-cn">超越</span></li></ul></section></div></main>
+
+    <footer class="colophon" id="colophon">
+      <p>词表来源：2026 新修订仁爱版（科学普及出版社）九年级上册电子教材，第 149–150 页 “Words in Each Unit”，第 162 页 “Useful Expressions in Each Unit”。</p>
+      <p>中文释义按本单元课文语境自行归纳，每个词只保留一个最贴切的意思；★ 为教材中加粗的重点词。</p>
+    </footer>
+  </div>
+
+  <!-- 单文件版：以下 data.js / app.js 已内联，单独发送本文件即可打开使用 -->
+  <script>
+/*
+ * 仁爱版（科学普及出版社）九年级上册 · Unit 6 词汇数据
+ * ------------------------------------------------------------
+ * 单词、音标、板块与重点词标记：2026 新修订版电子教材
+ *   p.149–150 “Words in Each Unit”（单元词汇表）
+ * 短语：同一教材 p.162 “Useful Expressions in Each Unit”
+ * 中文释义：按本单元课文语境自行归纳，每个词只给一个最贴切的意思。
+ *   （参考语境：p.92–107 Unit 6 正文）
+ *
+ * 字段说明：
+ *   word / text  英文词条（与教材一致）
+ *   ipa          教材所配音标（先英式，后美式）
+ *   pos          词性
+ *   cn           自拟的唯一中文释义
+ *   key          教材中加粗的重点词（★）
+ *   note         可选：拼写变体或本单元语境提示
+ *   say          听写时朗读的英文（去掉占位符、展开 sth./sb.）
+ *   alt          听写时同样判对的其他写法
+ */
+window.UNIT6 = (function () {
+  var sections = [
+    {
+      id: "preparing",
+      no: "01",
+      name: "Preparing for the Topic",
+      cn: "导入准备",
+      words: [
+        { word: "missile", ipa: "/ˈmɪsaɪl/; /ˈmɪsl/", pos: "n.", cn: "导弹" },
+        { word: "iron", ipa: "/ˈaɪən/; /ˈaɪərn/", pos: "n.", cn: "铁", note: "作形容词时指“钢铁般的”；本单元 Iron Man 铁人" },
+        { word: "hybrid", ipa: "/ˈhaɪbrɪd/", pos: "adj.", cn: "杂交的", note: "本单元：hybrid rice 杂交水稻" },
+        { word: "winner", ipa: "/ˈwɪnə(r)/", pos: "n.", cn: "获胜者", key: true },
+        { word: "physics", ipa: "/ˈfɪzɪks/", pos: "n.", cn: "物理学", key: true },
+        { word: "glorious", ipa: "/ˈɡlɔːriəs/", pos: "adj.", cn: "光荣的" },
+        { word: "leadership", ipa: "/ˈliːdəʃɪp/; /ˈliːdərʃɪp/", pos: "n.", cn: "领导才能" },
+        { word: "forever", ipa: "/fərˈevə(r)/", pos: "adv.", cn: "永远", key: true },
+        { word: "admire", ipa: "/ədˈmaɪə(r)/", pos: "v.", cn: "钦佩", key: true },
+        { word: "institute", ipa: "/ˈɪnstɪtjuːt/; /ˈɪnstɪtuːt/", pos: "n.", cn: "研究所" },
+        { word: "observe", ipa: "/əbˈzɜːv/; /əbˈzɜːrv/", pos: "v.", cn: "观察" },
+        { word: "signal", ipa: "/ˈsɪɡnəl/", pos: "n.", cn: "信号" },
+        { word: "X-ray", ipa: "/ˈeks reɪ/", pos: "n.", cn: "X射线", key: true }
+      ]
+    },
+    {
+      id: "exploring",
+      no: "02",
+      name: "Exploring the Topic",
+      cn: "探究学习",
+      words: [
+        { word: "failure", ipa: "/ˈfeɪljə(r)/", pos: "n.", cn: "失败" },
+        { word: "army", ipa: "/ˈɑːmi/; /ˈɑːrmi/", pos: "n.", cn: "军队", key: true },
+        { word: "general", ipa: "/ˈdʒenrəl/", pos: "n.", cn: "将军", key: true },
+        { word: "knowledgeable", ipa: "/ˈnɒlɪdʒəbl/; /ˈnɑːlɪdʒəbl/", pos: "adj.", cn: "知识渊博的" },
+        { word: "agricultural", ipa: "/ˌæɡrɪˈkʌltʃərəl/", pos: "adj.", cn: "农业的" },
+        { word: "interestingly", ipa: "/ˈɪntrəstɪŋli/; /ˈɪntrəstɪŋli/", pos: "adv.", cn: "有趣的是" },
+        { word: "greatness", ipa: "/ˈɡreɪtnəs/", pos: "n.", cn: "伟大" },
+        { word: "deer", ipa: "/dɪə(r)/; /dɪr/", pos: "n.", cn: "鹿" },
+        { word: "unluckily", ipa: "/ʌnˈlʌkɪli/", pos: "adv.", cn: "不幸的是" },
+        { word: "refer", ipa: "/rɪˈfɜː(r)/", pos: "v.", cn: "查阅", note: "本单元：referred to ... books 查阅……典籍" },
+        { word: "researcher", ipa: "/rɪˈsɜːtʃə(r)/; /ˈriːsɜːrtʃər/", pos: "n.", cn: "研究人员" },
+        { word: "developer", ipa: "/dɪˈveləpə(r)/", pos: "n.", cn: "研制者" },
+        { word: "devoted", ipa: "/dɪˈvəʊtɪd/", pos: "adj.", cn: "全心全意的" },
+        { word: "behave", ipa: "/bɪˈheɪv/", pos: "v.", cn: "举止", key: true, note: "本单元：how to behave well 如何举止得体" }
+      ]
+    },
+    {
+      id: "developing",
+      no: "03",
+      name: "Developing the Topic",
+      cn: "拓展运用",
+      words: [
+        { word: "cleaner", ipa: "/ˈkliːnə(r)/", pos: "n.", cn: "清洁工" },
+        { word: "poverty", ipa: "/ˈpɒvəti/; /ˈpɑːvərti/", pos: "n.", cn: "贫困" },
+        { word: "settle", ipa: "/ˈsetl/", pos: "v.", cn: "定居" },
+        { word: "secretary", ipa: "/ˈsekrətri/; /ˈsekrəteri/", pos: "n.", cn: "书记", note: "本单元：village Party secretary 村党支部书记" },
+        { word: "doubt", ipa: "/daʊt/", pos: "v.", cn: "怀疑", key: true },
+        { word: "patience", ipa: "/ˈpeɪʃns/", pos: "n.", cn: "耐心" },
+        { word: "lift", ipa: "/lɪft/", pos: "v.", cn: "举起", key: true, note: "本单元：be lifted out of poverty 摆脱贫困" }
+      ]
+    },
+    {
+      id: "wrapping",
+      no: "04",
+      name: "Wrapping Up the Topic",
+      cn: "总结回顾",
+      words: [
+        { word: "sunshine", ipa: "/ˈsʌnʃaɪn/", pos: "n.", cn: "阳光" },
+        { word: "organise", ipa: "/ˈɔːɡənaɪz/; /ˈɔːrɡənaɪz/", pos: "v.", cn: "组织", key: true, note: "美式拼写：organize", alt: ["organize"] },
+        { word: "wounded", ipa: "/ˈwuːndɪd/", pos: "adj.", cn: "受伤的" },
+        { word: "tricycle", ipa: "/ˈtraɪsɪkl/", pos: "n.", cn: "三轮车" },
+        { word: "earn", ipa: "/ɜːn/; /ɜːrn/", pos: "v.", cn: "挣得" },
+        { word: "protector", ipa: "/prəˈtektə(r)/", pos: "n.", cn: "保护者" },
+        { word: "medallist", ipa: "/ˈmedəlɪst/", pos: "n.", cn: "奖牌获得者", note: "美式拼写：medalist", alt: ["medalist"] },
+        { word: "athlete", ipa: "/ˈæθliːt/", pos: "n.", cn: "运动员", key: true },
+        { word: "gold", ipa: "/ɡəʊld/", pos: "n.", cn: "金", key: true },
+        { word: "talent", ipa: "/ˈtælənt/", pos: "n.", cn: "天赋", key: true },
+        { word: "home-made", ipa: "/ˌhəʊmˈmeɪd/; /ˌhoʊmˈmeɪd/", pos: "adj.", cn: "自制的" },
+        { word: "gun", ipa: "/ɡʌn/", pos: "n.", cn: "枪", key: true },
+        { word: "shooter", ipa: "/ˈʃuːtə(r)/", pos: "n.", cn: "射手" },
+        { word: "career", ipa: "/kəˈrɪə(r)/; /kəˈrɪr/", pos: "n.", cn: "职业生涯" },
+        { word: "Asian", ipa: "/ˈeɪʒn; ˈeɪʃn/", pos: "adj.", cn: "亚洲的", key: true },
+        { word: "coach", ipa: "/kəʊtʃ/", pos: "n.", cn: "教练", key: true },
+        { word: "excellence", ipa: "/ˈeksələns/", pos: "n.", cn: "卓越" },
+        { word: "nickname", ipa: "/ˈnɪkneɪm/", pos: "n.", cn: "绰号" },
+        { word: "victory", ipa: "/ˈvɪktəri/", pos: "n.", cn: "胜利", key: true }
+      ]
+    }
+  ];
+
+  var phrases = [
+    { text: "return to", cn: "回到" },
+    { text: "pass away", cn: "去世" },
+    { text: "light year", cn: "光年" },
+    { text: "join the army", cn: "参军" },
+    { text: "at a young age", cn: "在年轻时" },
+    { text: "be honored as", cn: "被誉为", alt: ["be honoured as"] },
+    { text: "be curious about", cn: "对……好奇" },
+    { text: "set high goals", cn: "制定高目标" },
+    { text: "develop a strong interest in ...", say: "develop a strong interest in", cn: "对……产生浓厚兴趣" },
+    { text: "suffer from ...", say: "suffer from", cn: "患有（疾病）" },
+    { text: "take one's life", cn: "夺走某人的生命" },
+    { text: "focus on", cn: "专注于" },
+    { text: "save (one's) lives", say: "save one's life", cn: "挽救生命", alt: ["save one's life", "save one's lives"] },
+    { text: "even though", cn: "即使" },
+    { text: "keep on doing sth.", say: "keep on doing something", cn: "坚持做某事", alt: ["keep on doing something", "keep on doing sth"] },
+    { text: "as is known to us all", cn: "众所周知" },
+    { text: "make laws", cn: "制定法律" },
+    { text: "even if", cn: "即使" },
+    { text: "set a good example for", cn: "为……树立好榜样" },
+    { text: "all one's life", cn: "一生" },
+    { text: "refuse to do sth.", say: "refuse to do something", cn: "拒绝做某事", alt: ["refuse to do something", "refuse to do sth"] },
+    { text: "in one's eyes", cn: "在某人看来" },
+    { text: "most of all", cn: "最重要的是" },
+    { text: "day after day", cn: "日复一日" },
+    { text: "settle down", cn: "定居" },
+    { text: "be lifted out of ...", say: "be lifted out of poverty", cn: "摆脱（贫困等）", alt: ["be lifted out of poverty", "lifted out of poverty"] },
+    { text: "a group of ...", say: "a group of", cn: "一群；一组" },
+    { text: "follow one's example", cn: "以某人为榜样" },
+    { text: "risk one's life", cn: "冒着生命危险" },
+    { text: "put out", cn: "扑灭" },
+    { text: "go beyond", cn: "超越" }
+  ];
+
+  return {
+    edition: "仁爱版（科学普及出版社）九年级上册 · 2026 新修订版",
+    sections: sections,
+    phrases: phrases
+  };
+})();
+  </script>
+  <script>
+/* ============================================================
+   Unit 6 单词表与听写 — 交互逻辑
+   - 词表：按板块展示 53 个单词与 31 个常用短语
+   - 听写：纯英文界面；听英文 → 写英文；可自选板块/重点词/短语/错题
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* 旧版手机浏览器兼容：Array.isArray / Element.closest */
+  if (!Array.isArray) {
+    Array.isArray = function (a) { return Object.prototype.toString.call(a) === "[object Array]"; };
+  }
+  if (window.Element && !Element.prototype.closest) {
+    Element.prototype.closest = function (sel) {
+      var el = this;
+      var matches = el.matches || el.webkitMatchesSelector || el.msMatchesSelector;
+      while (el && el.nodeType === 1) {
+        if (matches.call(el, sel)) return el;
+        el = el.parentElement || el.parentNode;
+      }
+      return null;
+    };
+  }
+
+  var DATA = window.UNIT6;
+  if (!DATA) return;
+
+  var viewEl = document.getElementById("view");
+  var bodyEl = document.body;
+  var tabList = document.getElementById("tabList");
+  var tabDictate = document.getElementById("tabDictate");
+  var brandLine = document.getElementById("brandLine");
+  var brandSub = document.getElementById("brandSub");
+  var nav = document.querySelector(".tabs");
+
+  var BANK_KEY = "renai-unit6-dictation-mistakes-v1";
+
+  /* ---------------- 工具函数 ---------------- */
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // 判分归一化：忽略大小写、空格、连字符、撇号、句点等
+  function norm(s) {
+    return String(s)
+      .toLowerCase()
+      .replace(/[‘’]/g, "'")
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function loadBank() {
+    try {
+      var raw = window.localStorage.getItem(BANK_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function saveBank() {
+    try {
+      window.localStorage.setItem(BANK_KEY, JSON.stringify(bank));
+    } catch (err) {
+      /* file:// 下个别浏览器禁用 localStorage，忽略即可 */
+    }
+  }
+
+  var bank = loadBank();
+
+  /* ---------------- 数据目录 ---------------- */
+
+  var allItems = [];
+
+  var sections = DATA.sections.map(function (sec, secIdx) {
+    var words = sec.words.map(function (w) {
+      var item = {
+        uid: "w:" + w.word.toLowerCase(),
+        kind: "word",
+        prompt: w.word,
+        say: w.word,
+        ipa: w.ipa,
+        pos: w.pos,
+        cn: w.cn,
+        key: !!w.key,
+        note: w.note || "",
+        section: sec.id,
+        answers: [w.word].concat(w.alt || [])
+      };
+      item.normAnswers = item.answers.map(norm);
+      item.sortKey = secIdx * 1000 + allItems.length;
+      allItems.push(item);
+      return item;
+    });
+    return { id: sec.id, no: sec.no, name: sec.name, cn: sec.cn, words: words };
+  });
+
+  var phrases = DATA.phrases.map(function (p, i) {
+    var fallbackSay = p.text.replace(/\(one's\)/g, "one's").replace(/\.\.\./g, " ").replace(/\s+/g, " ").trim();
+    var item = {
+      uid: "p:" + i,
+      kind: "phrase",
+      prompt: p.text,
+      say: p.say || fallbackSay,
+      cn: p.cn,
+      key: false,
+      section: "expressions",
+      answers: [p.text].concat(p.alt || [])
+    };
+    item.normAnswers = item.answers.map(norm);
+    item.sortKey = 5000 + i;
+    allItems.push(item);
+    return item;
+  });
+
+  var ITEM_BY_UID = {};
+  allItems.forEach(function (it) { ITEM_BY_UID[it.uid] = it; });
+
+  var wordItems = allItems.filter(function (it) { return it.kind === "word"; });
+  var keyItems = wordItems.filter(function (it) { return it.key; });
+  var wordCount = wordItems.length;
+  var keyCount = keyItems.length;
+  var phraseCount = phrases.length;
+
+  // 清理 localStorage 里已不存在的词条
+  bank = bank.filter(function (uid) { return !!ITEM_BY_UID[uid]; });
+
+  /* ---------------- 发音：有道在线词典音频 ---------------- */
+
+  var speech = (function () {
+    var supported = typeof window.Audio === "function";
+    var current = null;
+
+    // 有道词典发音接口：type=2 美式，type=1 英式（需联网）
+    function urlFor(text, type) {
+      return "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=" + type;
+    }
+
+    function showAudioNotice() {
+      var el = document.getElementById("audioNotice");
+      if (el) el.hidden = false;
+    }
+
+    function hideAudioNotice() {
+      var el = document.getElementById("audioNotice");
+      if (el) el.hidden = true;
+    }
+
+    function stop() {
+      var op = current;
+      current = null;
+      if (!op) return;
+      op.cancelled = true;
+      if (op.audio) {
+        op.audio.onerror = null;
+        op.audio.onended = null;
+        try { op.audio.pause(); } catch (err) { /* 已停止 */ }
+      }
+    }
+
+    function play(text, rate) {
+      if (!supported) {
+        showAudioNotice();
+        return false;
+      }
+      stop();
+      var rateVal = (typeof rate === "number" && rate > 0) ? rate : 1;
+      var op = { cancelled: false, audio: null };
+      current = op;
+
+      function attempt(type, isFallback) {
+        if (op.cancelled || current !== op) return;
+        var audio;
+        try {
+          audio = new window.Audio(urlFor(text, type));
+        } catch (err) {
+          fail();
+          return;
+        }
+        op.audio = audio;
+        var done = false;
+
+        function cleanup() {
+          audio.onerror = null;
+          audio.onended = null;
+        }
+        function fail() {
+          if (done || op.cancelled || current !== op) return;
+          done = true;
+          cleanup();
+          try { audio.pause(); } catch (err) { /* 无声失败 */ }
+          if (!isFallback) {
+            // 个别短语只有英式或美式其中一种有音频，换另一种口音再试一次
+            attempt(type === 2 ? 1 : 2, true);
+          } else {
+            current = null;
+            showAudioNotice();
+          }
+        }
+
+        audio.onerror = fail;
+        audio.onended = function () {
+          if (done || op.cancelled || current !== op) return;
+          done = true;
+          cleanup();
+          current = null;
+        };
+        try {
+          audio.playbackRate = rateVal;
+          var started = audio.play();
+          if (started && typeof started.then === "function") {
+            started.then(function () {
+              if (op.cancelled || current !== op) return;
+              hideAudioNotice();
+            }, fail);
+          } else {
+            hideAudioNotice();
+          }
+        } catch (err) {
+          fail();
+        }
+      }
+
+      attempt(2, false);
+      return true;
+    }
+
+    return { supported: supported, speak: play, stop: stop };
+  })();
+
+  /* ---------------- 状态 ---------------- */
+
+  var state = {
+    view: "list",
+    phase: "setup", // setup | quiz | summary
+    selected: sections.map(function (s) { return s.id; }),
+    order: "shuffled", // shuffled | inorder
+    count: "all", // all | 10 | 20
+    queue: [],
+    lastItems: [],
+    idx: 0,
+    answers: [],
+    checked: false,
+    sessionWrong: []
+  };
+
+  /* ---------------- 板块与题目集合 ---------------- */
+
+  function itemsForPart(id) {
+    if (id === "expressions") return phrases.slice();
+    if (id === "key") return keyItems.slice();
+    if (id === "mistakes") {
+      return allItems.filter(function (it) { return bank.indexOf(it.uid) !== -1; });
+    }
+    var sec = sections.filter(function (s) { return s.id === id; })[0];
+    return sec ? sec.words.slice() : [];
+  }
+
+  function partDefs() {
+    var defs = sections.map(function (sec) {
+      return {
+        id: sec.id,
+        name: sec.name,
+        count: sec.words.length,
+        unit: sec.words.length === 1 ? "word" : "words",
+        kind: "words"
+      };
+    });
+    defs.push({
+      id: "expressions",
+      name: "Useful Expressions",
+      count: phrases.length,
+      unit: "phrases",
+      kind: "phrases"
+    });
+    defs.push({
+      id: "key",
+      name: "Key Words",
+      count: keyCount,
+      unit: "words",
+      kind: "key",
+      star: true
+    });
+    var mistakesCount = allItems.filter(function (it) { return bank.indexOf(it.uid) !== -1; }).length;
+    if (mistakesCount > 0) {
+      defs.push({
+        id: "mistakes",
+        name: "Review Mistakes",
+        count: mistakesCount,
+        unit: mistakesCount === 1 ? "word" : "words",
+        kind: "mistakes",
+        tag: "Saved"
+      });
+    }
+    return defs;
+  }
+
+  // 把已选板块里的词条去重，并按教材顺序排列
+  function selectedItems() {
+    var seen = {};
+    var out = [];
+    state.selected.forEach(function (id) {
+      itemsForPart(id).forEach(function (it) {
+        if (!seen[it.uid]) {
+          seen[it.uid] = true;
+          out.push(it);
+        }
+      });
+    });
+    out.sort(function (a, b) { return a.sortKey - b.sortKey; });
+    return out;
+  }
+
+  /* ---------------- 顶栏与视图切换 ---------------- */
+
+  var CHROME = {
+    list: {
+      brandLine: "仁爱版 · 九年级上册",
+      brandSub: "单词表与听写",
+      tabList: "词表",
+      tabDictate: "听写",
+      navLabel: "页面切换",
+      title: "Unit 6 单词表与听写 · 仁爱版九年级上册",
+      lang: "zh-CN"
+    },
+    dictate: {
+      brandLine: "Ren'ai Edition · Grade 9 · Book 1",
+      brandSub: "Dictation",
+      tabList: "Word List",
+      tabDictate: "Dictation",
+      navLabel: "Views",
+      title: "Unit 6 Dictation",
+      lang: "en"
+    }
+  };
+
+  function updateChrome() {
+    var c = CHROME[state.view];
+    bodyEl.dataset.view = state.view;
+    brandLine.textContent = c.brandLine;
+    brandSub.textContent = c.brandSub;
+    tabList.textContent = c.tabList;
+    tabDictate.textContent = c.tabDictate;
+    nav.setAttribute("aria-label", c.navLabel);
+    document.title = c.title;
+    viewEl.setAttribute("lang", c.lang);
+    if (state.view === "list") {
+      tabList.classList.add("is-active");
+      tabDictate.classList.remove("is-active");
+      tabList.setAttribute("aria-current", "page");
+      tabDictate.removeAttribute("aria-current");
+    } else {
+      tabDictate.classList.add("is-active");
+      tabList.classList.remove("is-active");
+      tabDictate.setAttribute("aria-current", "page");
+      tabList.removeAttribute("aria-current");
+    }
+  }
+
+  function render() {
+    speech.stop();
+    updateChrome();
+    if (state.view === "list") renderList();
+    else renderDictate();
+    window.scrollTo(0, 0);
+  }
+
+  function setView(view) {
+    if (view === state.view) {
+      if (view === "dictate" && state.phase === "summary") {
+        state.phase = "setup";
+        render();
+      }
+      return;
+    }
+    state.view = view;
+    if (view === "dictate" && state.phase === "summary") state.phase = "setup";
+    render();
+  }
+
+  /* ---------------- 词表视图 ---------------- */
+
+  function renderList() {
+    var html = "";
+
+    html +=
+      '<section class="hero">' +
+        '<div class="hero-main">' +
+          '<p class="hero-kicker">2026 新修订 · 科学普及出版社（仁爱版）九年级上册</p>' +
+          '<h1 class="hero-title"><span class="hero-num">Unit 6</span><span class="hero-cn">单词表</span></h1>' +
+          '<p class="hero-desc">按教材的四个板块整理，共 ' + wordCount + ' 个单词。每个词只给一个最贴合本单元语境的释义。</p>' +
+          '<div class="hero-stats">' +
+            '<div class="stat"><b>' + wordCount + '</b><span>单词</span></div>' +
+            '<div class="stat"><b>' + sections.length + '</b><span>板块</span></div>' +
+            '<div class="stat"><b>' + keyCount + '</b><span>教材重点词</span></div>' +
+            '<div class="stat"><b>' + phraseCount + '</b><span>常用短语</span></div>' +
+          '</div>' +
+          '<div class="hero-actions">' +
+            '<button type="button" class="btn btn-primary" data-action="go-dictate">开始听写</button>' +
+            '<span class="hero-hint">只听英文 · 自己选范围</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hero-side" aria-hidden="true">' +
+          '<div class="stamp"><strong>听写本</strong><small>UNIT 6 · 2026</small></div>' +
+        '</div>' +
+      '</section>';
+
+    html += '<div class="topics">';
+
+    sections.forEach(function (sec) {
+      html += '<section class="topic" aria-labelledby="topic-' + sec.id + '">';
+      html +=
+        '<header class="topic-head">' +
+          '<span class="topic-num" aria-hidden="true">' + sec.no + '</span>' +
+          '<h2 class="topic-name" id="topic-' + sec.id + '">' + esc(sec.name) + '</h2>' +
+          '<span class="topic-cn">' + esc(sec.cn) + ' · ' + sec.words.length + ' 词</span>' +
+          '<button type="button" class="topic-cta" data-dictate="' + sec.id + '">听写本节</button>' +
+        '</header>';
+      html += '<ol class="word-grid">';
+      sec.words.forEach(function (w) {
+        html +=
+          '<li class="word">' +
+            '<div class="word-top">' +
+              '<span class="word-en">' + esc(w.prompt) + '</span>' +
+              (w.key ? '<span class="word-star" title="教材重点词" aria-label="教材重点词">★</span>' : '') +
+              '<span class="word-ipa">' + esc(w.ipa) + '</span>' +
+              '<span class="word-pos">' + esc(w.pos) + '</span>' +
+            '</div>' +
+            '<div class="word-cn">' + esc(w.cn) + '</div>' +
+            (w.note ? '<div class="word-note">' + esc(w.note) + '</div>' : '') +
+          '</li>';
+      });
+      html += '</ol></section>';
+    });
+
+    html += '<section class="topic topic-phrases" aria-labelledby="topic-expressions">';
+    html +=
+      '<header class="topic-head">' +
+        '<span class="topic-num" aria-hidden="true">05</span>' +
+        '<h2 class="topic-name" id="topic-expressions">Useful Expressions</h2>' +
+        '<span class="topic-cn">常用短语 · ' + phraseCount + ' 条</span>' +
+        '<button type="button" class="topic-cta" data-dictate="expressions">听写短语</button>' +
+      '</header>';
+    html += '<ul class="phrase-grid">';
+    phrases.forEach(function (p) {
+      html +=
+        '<li class="phrase">' +
+          '<span class="phrase-en">' + esc(p.prompt) + '</span>' +
+          '<span class="phrase-cn">' + esc(p.cn) + '</span>' +
+        '</li>';
+    });
+    html += '</ul></section>';
+
+    html += '</div>';
+
+    viewEl.innerHTML = html;
+  }
+
+  /* ---------------- 听写：选范围 ---------------- */
+
+  function renderSetup() {
+    var defs = partDefs();
+    var valid = defs.map(function (d) { return d.id; });
+    state.selected = state.selected.filter(function (id) { return valid.indexOf(id) !== -1; });
+
+    var html = "";
+    html +=
+      '<section class="dictate" lang="en">' +
+        '<p class="d-kicker">Ren\'ai Edition · Grade 9 · Book 1</p>' +
+        '<h1 class="d-title">Unit 6 Dictation</h1>' +
+        '<p class="d-desc">Choose the parts you want to practise. You will hear an English word or phrase and type it in English.</p>';
+
+    html +=
+        '<section class="parts" aria-labelledby="partsTitle">' +
+          '<div class="parts-head">' +
+            '<h2 id="partsTitle">Choose parts</h2>' +
+            '<div class="parts-actions">' +
+              '<button type="button" class="text-btn" data-preset="all-words">All words</button>' +
+              '<button type="button" class="text-btn" data-preset="none">Clear</button>' +
+            '</div>' +
+          '</div>' +
+          '<ul class="toc">';
+
+    defs.forEach(function (d) {
+      var checked = state.selected.indexOf(d.id) !== -1;
+      html +=
+            '<li>' +
+              '<label class="toc-row">' +
+                '<input class="toc-input" type="checkbox" data-part="' + d.id + '"' + (checked ? " checked" : "") + '>' +
+                '<span class="toc-box" aria-hidden="true"></span>' +
+                '<span class="toc-name">' + esc(d.name) + (d.star ? '<span class="toc-star" aria-hidden="true">★</span>' : '') + '</span>' +
+                (d.tag ? '<span class="toc-tag">' + esc(d.tag) + '</span>' : '') +
+                '<span class="toc-leader" aria-hidden="true"></span>' +
+                '<span class="toc-count">' + d.count + '<small>' + d.unit + '</small></span>' +
+              '</label>' +
+            '</li>';
+    });
+
+    html +=
+          '</ul>' +
+        '</section>';
+
+    html +=
+        '<div class="options">' +
+          '<div class="opt-group" role="group" aria-labelledby="orderLabel">' +
+            '<span class="opt-label" id="orderLabel">Order</span>' +
+            '<div class="seg">' +
+              '<button type="button" data-order="shuffled" class="' + (state.order === "shuffled" ? "is-active" : "") + '" aria-pressed="' + (state.order === "shuffled") + '">Shuffled</button>' +
+              '<button type="button" data-order="inorder" class="' + (state.order === "inorder" ? "is-active" : "") + '" aria-pressed="' + (state.order === "inorder") + '">In order</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="opt-group" role="group" aria-labelledby="countLabel">' +
+            '<span class="opt-label" id="countLabel">Questions</span>' +
+            '<div class="seg">' +
+              '<button type="button" data-count="all" class="' + (state.count === "all" ? "is-active" : "") + '" aria-pressed="' + (state.count === "all") + '">All</button>' +
+              '<button type="button" data-count="10" class="' + (state.count === "10" ? "is-active" : "") + '" aria-pressed="' + (state.count === "10") + '">10</button>' +
+              '<button type="button" data-count="20" class="' + (state.count === "20" ? "is-active" : "") + '" aria-pressed="' + (state.count === "20") + '">20</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+    html +=
+        '<div class="d-start">' +
+          '<span class="d-count" id="selectedCount" aria-live="polite"></span>' +
+          '<button type="button" class="btn btn-primary" id="startBtn" data-action="start">Start dictation</button>' +
+        '</div>';
+
+    if (!speech.supported) {
+      html +=
+        '<p class="audio-warning" role="status">Audio playback isn\'t available in this browser. Please open this page in Chrome, Edge or Safari to hear the words.</p>';
+    }
+
+    html += '</section>';
+
+    viewEl.innerHTML = html;
+    refreshSetup();
+  }
+
+  function refreshSetup() {
+    var defs = partDefs();
+    var valid = defs.map(function (d) { return d.id; });
+    state.selected = state.selected.filter(function (id) { return valid.indexOf(id) !== -1; });
+
+    var boxes = viewEl.querySelectorAll(".toc-input");
+    Array.prototype.forEach.call(boxes, function (cb) {
+      cb.checked = state.selected.indexOf(cb.dataset.part) !== -1;
+    });
+
+    var items = selectedItems();
+    var words = 0;
+    var phrs = 0;
+    items.forEach(function (it) {
+      if (it.kind === "word") words++;
+      else phrs++;
+    });
+
+    var bits = [];
+    if (words) bits.push(words + (words === 1 ? " word" : " words"));
+    if (phrs) bits.push(phrs + (phrs === 1 ? " phrase" : " phrases"));
+
+    var countEl = document.getElementById("selectedCount");
+    var startBtn = document.getElementById("startBtn");
+    if (countEl) {
+      countEl.textContent = items.length ? bits.join(" · ") + " selected" : "Choose at least one part.";
+    }
+    if (startBtn) startBtn.disabled = items.length === 0;
+  }
+
+  function syncSeg(attr) {
+    var btns = viewEl.querySelectorAll("[data-" + attr + "]");
+    Array.prototype.forEach.call(btns, function (b) {
+      var on = b.dataset[attr] === state[attr];
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* ---------------- 听写：答题 ---------------- */
+
+  var SPEAKER_SVG =
+    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M8 19h7l9-8v26l-9-8H8z" fill="currentColor" stroke="none"/>' +
+      '<path d="M31 17.5a9.5 9.5 0 0 1 0 13"/>' +
+      '<path d="M36.5 12.5a17 17 0 0 1 0 23"/>' +
+    '</svg>';
+
+  var CHECK_SVG =
+    '<svg class="mark draw" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<path d="M8 35 C16 41 22 49 26 54 C34 37 46 19 59 8"/>' +
+    '</svg>';
+
+  var CROSS_SVG =
+    '<svg class="mark draw" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<path d="M12 11 C24 25 40 43 54 54"/>' +
+      '<path d="M52 10 C40 24 24 43 10 55"/>' +
+    '</svg>';
+
+  function startSession(items, opts) {
+    opts = opts || {};
+    if (!items || !items.length) return;
+    var queue = items.slice();
+    if (state.order === "shuffled") shuffle(queue);
+    if (!opts.exact) {
+      var limit = state.count === "all" ? queue.length : Math.min(parseInt(state.count, 10), queue.length);
+      queue = queue.slice(0, limit);
+    }
+    if (!queue.length) return;
+
+    state.queue = queue;
+    state.lastItems = queue.slice();
+    state.idx = 0;
+    state.answers = [];
+    state.checked = false;
+    state.sessionWrong = [];
+    state.phase = "quiz";
+    renderDictate(true);
+  }
+
+  function currentItem() {
+    return state.queue[state.idx];
+  }
+
+  function playCurrent(rate) {
+    var item = currentItem();
+    if (!item) return;
+    speech.speak(item.say, rate);
+    var sp = document.getElementById("speaker");
+    if (sp) {
+      sp.classList.add("is-speaking");
+      window.setTimeout(function () { sp.classList.remove("is-speaking"); }, 620);
+    }
+  }
+
+  function renderDictate(scrollTop) {
+    if (state.phase === "quiz") renderQuiz();
+    else if (state.phase === "summary") renderSummary();
+    else renderSetup();
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
+  function renderQuiz() {
+    var item = currentItem();
+    if (!item) return;
+    var total = state.queue.length;
+    var ok = 0;
+    state.answers.forEach(function (a) { if (a.correct) ok++; });
+    var bad = state.answers.length - ok;
+    var pct = total ? (state.idx / total) * 100 : 0;
+
+    var html = "";
+    html +=
+      '<section class="quiz" lang="en" aria-label="Dictation">' +
+        '<header class="quiz-bar">' +
+          '<button type="button" class="text-btn" data-action="exit-quiz">Exit</button>' +
+          '<span class="quiz-progress"><b id="qNow">' + (state.idx + 1) + '</b> <span id="qTotal">/ ' + total + '</span></span>' +
+          '<span class="quiz-score" id="quizScore"><span>✓ ' + ok + '</span><span>✗ ' + bad + '</span></span>' +
+        '</header>' +
+        '<div class="quiz-track" id="quizTrack" role="progressbar" aria-label="Dictation progress" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + state.idx + '">' +
+          '<div class="quiz-fill" id="quizFill" style="width:' + pct + '%"></div>' +
+        '</div>' +
+        '<div class="quiz-card">' +
+          '<button type="button" class="speaker" id="speaker" aria-label="Play the word again">' + SPEAKER_SVG + '</button>' +
+          '<div class="quiz-tools">' +
+            '<button type="button" class="text-btn" data-action="replay">Play again</button>' +
+            '<span aria-hidden="true">·</span>' +
+            '<button type="button" class="text-btn" data-action="slow">Slower</button>' +
+          '</div>' +
+          '<p class="audio-warning" id="audioNotice" role="status" hidden>Audio didn\'t play. Check your internet connection, then tap <b>Play again</b>.</p>' +
+          '<p class="quiz-prompt">Listen and type what you hear.</p>' +
+          '<form class="answer-form" id="answerForm" novalidate autocomplete="off">' +
+            '<div class="answer-line">' +
+              '<input class="answer-input" id="answerInput" type="text" name="answer" inputmode="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Type the English word or phrase" placeholder="Type here">' +
+            '</div>' +
+            '<div class="feedback" id="feedback" aria-live="polite">' +
+              '<p class="feedback-idle">Press Enter to check.</p>' +
+            '</div>' +
+            '<button type="submit" class="btn btn-primary" id="answerBtn">Check</button>' +
+          '</form>' +
+        '</div>' +
+      '</section>';
+
+    viewEl.innerHTML = html;
+    state.checked = false;
+
+    var input = document.getElementById("answerInput");
+    if (input) input.focus({ preventScroll: true });
+
+    // 直接在当前操作（点按 / 回车）里播放，手机浏览器才允许自动出声
+    playCurrent();
+  }
+
+  function updateScoreBadge() {
+    var ok = 0;
+    state.answers.forEach(function (a) { if (a.correct) ok++; });
+    var bad = state.answers.length - ok;
+    var scoreEl = document.getElementById("quizScore");
+    if (scoreEl) scoreEl.innerHTML = "<span>✓ " + ok + "</span><span>✗ " + bad + "</span>";
+
+    var total = state.queue.length;
+    var fill = document.getElementById("quizFill");
+    var track = document.getElementById("quizTrack");
+    var done = state.idx + (state.checked ? 1 : 0);
+    var pct = total ? (done / total) * 100 : 0;
+    if (fill) fill.style.width = pct + "%";
+    if (track) track.setAttribute("aria-valuenow", String(done));
+  }
+
+  function handleSubmit() {
+    if (state.phase !== "quiz") return;
+    if (state.checked) {
+      advance();
+      return;
+    }
+    var input = document.getElementById("answerInput");
+    if (!input) return;
+    var raw = input.value.trim();
+    if (!raw) {
+      playCurrent();
+      return;
+    }
+    checkAnswer(raw);
+  }
+
+  function checkAnswer(raw) {
+    var item = currentItem();
+    if (!item) return;
+    var correct = item.normAnswers.indexOf(norm(raw)) !== -1;
+    state.checked = true;
+    state.answers.push({ uid: item.uid, item: item, input: raw, correct: correct });
+
+    var input = document.getElementById("answerInput");
+    if (input) {
+      input.readOnly = true;
+      if (!correct) input.classList.add("is-wrong");
+    }
+
+    var fb = document.getElementById("feedback");
+    if (fb) {
+      var ipa = item.kind === "word" && item.ipa ? '<div class="verdict-ipa">' + esc(item.ipa) + "</div>" : "";
+      if (correct) {
+        fb.innerHTML =
+          CHECK_SVG +
+          '<div class="verdict-title">Correct!</div>' +
+          '<div class="verdict-word">' + esc(item.prompt) + "</div>" + ipa;
+      } else {
+        fb.innerHTML =
+          CROSS_SVG +
+          '<div class="verdict-title">Not quite.</div>' +
+          '<div class="verdict-word">' + esc(item.prompt) + "</div>" + ipa +
+          '<div class="verdict-sub">You wrote <b>' + esc(raw) + "</b></div>";
+      }
+    }
+
+    var btn = document.getElementById("answerBtn");
+    if (btn) btn.textContent = state.idx === state.queue.length - 1 ? "See results" : "Next word";
+
+    updateScoreBadge();
+
+    if (input) input.focus({ preventScroll: true });
+  }
+
+  function advance() {
+    if (!state.checked) return;
+    if (state.idx < state.queue.length - 1) {
+      state.idx += 1;
+      state.checked = false;
+      renderQuiz();
+      window.scrollTo(0, 0);
+    } else {
+      finishSession();
+    }
+  }
+
+  function finishSession() {
+    state.answers.forEach(function (a) {
+      var i = bank.indexOf(a.uid);
+      if (a.correct) {
+        if (i !== -1) bank.splice(i, 1);
+      } else if (i === -1) {
+        bank.push(a.uid);
+      }
+    });
+    saveBank();
+
+    state.sessionWrong = state.answers
+      .filter(function (a) { return !a.correct; })
+      .map(function (a) { return a.item; });
+    state.phase = "summary";
+    renderDictate(true);
+  }
+
+  /* ---------------- 听写：结算 ---------------- */
+
+  var RING_PATH =
+    "M 26 40 C 64 12, 206 8, 272 28 C 300 44, 294 84, 250 96 C 184 112, 72 108, 30 90 C 8 72, 14 46, 44 30";
+
+  function renderSummary() {
+    var total = state.answers.length;
+    var ok = 0;
+    state.answers.forEach(function (a) { if (a.correct) ok++; });
+    var wrong = state.answers.filter(function (a) { return !a.correct; });
+    var pct = total ? Math.round((ok / total) * 100) : 0;
+
+    var title;
+    if (!wrong.length) title = "Perfect spelling.";
+    else if (pct >= 80) title = "Almost there.";
+    else title = "Keep practising.";
+
+    var html = "";
+    html += '<section class="dictate summary" lang="en">';
+    html += '<p class="d-kicker">Dictation complete</p>';
+    html += '<h1 class="summary-title">' + title + "</h1>";
+    html +=
+      '<div class="score-wrap">' +
+        '<svg class="score-ring" viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true"><path d="' + RING_PATH + '"/></svg>' +
+        '<span class="score-num">' + ok + '</span><span class="score-den">/ ' + total + "</span>" +
+      '</div>';
+    html += '<p class="score-note">' + pct + "% correct</p>";
+
+    if (wrong.length) {
+      html += '<section class="review" aria-labelledby="reviewTitle">';
+      html += '<h2 id="reviewTitle">Words to review</h2>';
+      html += '<ul class="review-list">';
+      wrong.forEach(function (a) {
+        html +=
+          '<li class="review-item">' +
+            '<span class="review-word">' + esc(a.item.prompt) + "</span>" +
+            '<span class="review-meta">You wrote <s>' + esc(a.input) + "</s></span>" +
+          "</li>";
+      });
+      html += "</ul></section>";
+    }
+
+    html += '<div class="summary-actions">';
+    if (wrong.length) {
+      html += '<button type="button" class="btn btn-primary" data-action="retry-mistakes">Practise mistakes</button>';
+    }
+    html += '<button type="button" class="btn ' + (wrong.length ? "btn-ghost" : "btn-primary") + '" data-action="retry-all">Try again</button>';
+    html += '<button type="button" class="btn btn-ghost" data-action="change-parts">Change parts</button>';
+    html += "</div>";
+
+    if (!speech.supported) {
+      html += '<p class="audio-warning" role="status">Audio playback isn\'t available in this browser.</p>';
+    }
+
+    html += "</section>";
+    viewEl.innerHTML = html;
+  }
+
+  /* ---------------- 事件 ---------------- */
+
+  tabList.addEventListener("click", function () { setView("list"); });
+  tabDictate.addEventListener("click", function () { setView("dictate"); });
+
+  viewEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn || !viewEl.contains(btn)) return;
+
+    // 词表：听写本节 / 听写短语
+    if (btn.dataset.dictate) {
+      state.selected = [btn.dataset.dictate];
+      state.phase = "setup";
+      setView("dictate");
+      return;
+    }
+
+    if (btn.dataset.action === "go-dictate") {
+      state.phase = "setup";
+      if (state.view === "dictate") render();
+      else setView("dictate");
+      return;
+    }
+
+    // 听写设置
+    if (btn.dataset.order) {
+      state.order = btn.dataset.order;
+      syncSeg("order");
+      return;
+    }
+    if (btn.dataset.count) {
+      state.count = btn.dataset.count;
+      syncSeg("count");
+      return;
+    }
+    if (btn.dataset.preset === "all-words") {
+      state.selected = sections.map(function (s) { return s.id; });
+      refreshSetup();
+      return;
+    }
+    if (btn.dataset.preset === "none") {
+      state.selected = [];
+      refreshSetup();
+      return;
+    }
+    if (btn.dataset.action === "start") {
+      startSession(selectedItems());
+      return;
+    }
+
+    // 答题
+    if (btn.id === "speaker" || btn.dataset.action === "replay") {
+      playCurrent();
+      return;
+    }
+    if (btn.dataset.action === "slow") {
+      playCurrent(0.55);
+      return;
+    }
+    if (btn.dataset.action === "exit-quiz") {
+      state.phase = "setup";
+      state.checked = false;
+      renderDictate(true);
+      return;
+    }
+
+    // 结算
+    if (btn.dataset.action === "retry-mistakes") {
+      startSession(state.sessionWrong.slice(), { exact: true });
+      return;
+    }
+    if (btn.dataset.action === "retry-all") {
+      startSession(state.lastItems.slice(), { exact: true });
+      return;
+    }
+    if (btn.dataset.action === "change-parts") {
+      state.phase = "setup";
+      renderDictate(true);
+    }
+  });
+
+  viewEl.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (!cb || !cb.classList || !cb.classList.contains("toc-input")) return;
+    var id = cb.dataset.part;
+    var i = state.selected.indexOf(id);
+    if (cb.checked && i === -1) state.selected.push(id);
+    if (!cb.checked && i !== -1) state.selected.splice(i, 1);
+    var orderIds = partDefs().map(function (d) { return d.id; });
+    state.selected.sort(function (a, b) { return orderIds.indexOf(a) - orderIds.indexOf(b); });
+    refreshSetup();
+  });
+
+  viewEl.addEventListener("submit", function (e) {
+    if (e.target && e.target.id === "answerForm") {
+      e.preventDefault();
+      handleSubmit();
+    }
+  });
+
+  viewEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    var t = e.target;
+    if (!t || t.id !== "answerInput") return;
+    if (e.isComposing || e.keyCode === 229) return; // 正在用输入法选词时不提交
+    if (state.phase !== "quiz") return;
+    e.preventDefault();
+    if (state.checked) advance();
+    else handleSubmit();
+  });
+
+  /* ---------------- 启动 ---------------- */
+
+  render();
+  // 供页面上的“打开方式提示”检测：脚本是否已正常运行
+  document.documentElement.setAttribute("data-app", "ready");
+})();
+  </script>
+  <script>
+    /* 若脚本没有正常运行（例如只收到 index.html 一个文件，或浏览器过旧），给出提示 */
+    (function () {
+      setTimeout(function () {
+        if (document.documentElement.getAttribute("data-app") === "ready") return;
+        var p = document.createElement("p");
+        p.className = "open-hint";
+        p.setAttribute("role", "note");
+        p.textContent = "页面脚本没有运行，听写功能暂时用不了。请点右上角 “…” → “用其他应用打开” → 选择浏览器打开本文件；如果你只收到了 index.html 一个文件，请向老师要“单文件版”（Unit6-单词表与听写-单文件版.html）。";
+        document.body.insertBefore(p, document.body.firstChild);
+      }, 1200);
+    })();
+  </script>
+</body>
+</html>

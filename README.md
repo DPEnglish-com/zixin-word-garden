@@ -9,3 +9,10 @@
 发布方式：GitHub Pages，main分支根目录。通过更新index.html续加内容，保持相同网址。免费版使用公开仓库；此仓库只包含可公开的网站文件。
 
 已由用户的手机流量验证能打开、能点读；其他设备和运营商仍以实际网络为准。首次进入此网址会使用独立的浏览器进度；旧入口的进度可先备份再在这里恢复。
+
+## Unit 6 单词表与听写（`unit6/`）
+
+- 网址：https://dpenglish-com.github.io/zixin-word-garden/unit6/
+- 文件：`unit6/index.html`，即 `自招/子昕/Unit6-单词表与听写-单文件版.html` 的原样副本（由 `node build-standalone.js` 生成）。
+- 内容：仁爱版九年级上册（2026 新修订）Unit 6 词表 53 词 + 31 条固定短语，纯英文听写；发音同样用有道在线词典音频（`dict.youdao.com/dictvoice`），需要联网。
+- 更新：在 `自招/子昕/` 重新生成单文件版后复制到 `unit6/index.html`，提交并推送到 main，沿用同一网址。
